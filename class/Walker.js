@@ -3,13 +3,14 @@ import Circle from "./Circle.js";
 // Un cercle qui suit le flowMap du terrain, case par case, animé par des tweens
 export default class Walker {
 
-  constructor({ automaton, renderer, tweens, cell, speed = 0.15, color = "#ef476f" }) {
+  constructor({ automaton, renderer, tweens, cell, speed = 0.15, color = "#ffd166", onStep = () => {} }) {
     this.automaton = automaton;
     this.renderer = renderer;
     this.tweens = tweens;
     this.cell = cell;
     this.speed = speed; // pixels par milliseconde
     this.tween = null;  // une seule tween de déplacement à la fois
+    this.onStep = onStep; // appelée à chaque case atteinte
     this.circle = new Circle({
       position: renderer.cellToCanvas(cell),
       radius: renderer.cellSize * 0.35,
@@ -43,6 +44,7 @@ export default class Walker {
       animate: progress => this.circle.position = start.clone().lerp(end, progress),
       onComplete: () => {
         this.cell = next;
+        this.onStep(this.cell, this.circle.position);
         this.moveToNextCell();
       },
     });

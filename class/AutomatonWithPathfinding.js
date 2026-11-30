@@ -32,6 +32,9 @@ export default class AutomatonWithPathfinding extends Automaton {
 
   initFlowMap() {
     this.flowMap = Array.from({ length: this.rows }, () => Array(this.cols).fill(false));
+    // distanceMap : nombre de pas jusqu'à la destination (false = pas atteinte)
+    this.distanceMap = Array.from({ length: this.rows }, () => Array(this.cols).fill(false));
+    this.maxDistance = 0;
   }
 
   // Parcours en largeur (BFS) depuis la destination.
@@ -39,16 +42,25 @@ export default class AutomatonWithPathfinding extends Automaton {
   flowFieldTo(row, col) {
     this.initFlowMap();
     this.flowMap[row][col] = { row, col };
+    this.distanceMap[row][col] = 0;
     const frontier = [{ row, col }];
     while (frontier.length > 0) {
       const current = frontier.shift();
       for (const next of this.getWalkableNeighbors(current)) {
         if (this.flowMap[next.row][next.col] !== false) continue;
         this.flowMap[next.row][next.col] = current;
+        const distance = this.distanceMap[current.row][current.col] + 1;
+        this.distanceMap[next.row][next.col] = distance;
+        this.maxDistance = Math.max(this.maxDistance, distance);
         frontier.push(next);
       }
     }
     this.flowMap[row][col] = false;
+  }
+
+  // Nombre de pas jusqu'à la destination, ou false si pas atteinte
+  getDistance(row, col) {
+    return this.distanceMap[row][col];
   }
 
   // Case suivante, ou false (destination atteinte, mur ou inaccessible)
