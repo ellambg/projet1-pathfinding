@@ -1,6 +1,7 @@
 # Projet 1 — Recherche de chemin 🌊⛵
 
 Projet réalisé dans le cadre du cours **DevMobil — Temps réel** (HEIG-VD).
+👉 **[Essayer le projet en ligne](https://ellambg.github.io/projet1-pathfinding/)**
 
 Un petit bateau doré navigue dans des grottes générées aléatoirement. Quand on clique sur une case, il trouve le **chemin le plus court** pour s'y rendre en contournant les murs, et une **vague d'eau** montre comment l'algorithme explore le terrain.
 
